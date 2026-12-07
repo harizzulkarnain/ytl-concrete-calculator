@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import SlabForm from './components/SlabForm.jsx'
 import ResultCard from './components/ResultCard.jsx'
-import { calculateSlabVolume, toNumber } from './utils/volume.js'
+import { calculateSlabVolume } from './utils/volume.js'
+import { validateInputs } from './utils/validation.js'
 
 // Starting values. Wastage defaults to 5%.
 const DEFAULT_INPUTS = {
@@ -15,13 +16,21 @@ export default function App() {
   // The form values live here, so both the form and the results can use them.
   const [inputs, setInputs] = useState(DEFAULT_INPUTS)
 
-  // Recalculated automatically on every render, i.e. whenever an input changes.
-  const result = calculateSlabVolume(
-    toNumber(inputs.length),
-    toNumber(inputs.width),
-    toNumber(inputs.thickness),
-    toNumber(inputs.wastage),
-  )
+  // Everything below re-runs automatically whenever an input changes.
+  const errors = validateInputs(inputs)
+  const hasErrors = Object.values(errors).some(Boolean)
+  const isFilledIn = inputs.length !== '' && inputs.width !== '' && inputs.thickness !== ''
+
+  // Only calculate when every field is filled in and valid; otherwise show placeholders.
+  const result =
+    isFilledIn && !hasErrors
+      ? calculateSlabVolume(
+          Number(inputs.length),
+          Number(inputs.width),
+          Number(inputs.thickness),
+          Number(inputs.wastage),
+        )
+      : null
 
   function handleChange(name, value) {
     setInputs((prev) => ({ ...prev, [name]: value }))
@@ -44,15 +53,15 @@ export default function App() {
       <main className="layout">
         <section className="card">
           <h2 className="card-title">Rectangular slab</h2>
-          <SlabForm inputs={inputs} onChange={handleChange} onReset={handleReset} />
+          <SlabForm
+            inputs={inputs}
+            errors={errors}
+            onChange={handleChange}
+            onReset={handleReset}
+          />
         </section>
 
-        <ResultCard
-          base={result.base}
-          wastage={result.wastage}
-          total={result.total}
-          wastagePct={toNumber(inputs.wastage)}
-        />
+        <ResultCard result={result} wastagePct={inputs.wastage} hasErrors={hasErrors} />
       </main>
 
       <footer className="footer">

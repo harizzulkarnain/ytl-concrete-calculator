@@ -5,11 +5,14 @@
   --ytl-grey: #bcbcbc;
   --ytl-dark-grey: #3c3c3c;
 
-  --bg: #f5f5f7;
+  --bg: #f7f7f5;
   --surface: #ffffff;
+  --field: #fafafa;
   --text: var(--ytl-dark-grey);
   --text-muted: #86868b;
-  --hairline: #e5e5ea;
+  --hairline: #e8e8e6;
+  --border: #e2e2df;
+  --error: #c4473a;
 
   --radius-lg: 20px;
   --radius-md: 12px;
@@ -79,6 +82,7 @@ h1 {
 .card {
   background: var(--surface);
   border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow);
   padding: 28px;
 }
@@ -118,8 +122,8 @@ h1 {
   font: inherit;
   font-size: 17px;
   color: var(--text);
-  background: var(--bg);
-  border: 1px solid transparent;
+  background: var(--field);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
@@ -140,6 +144,20 @@ h1 {
   background: var(--surface);
   border-color: var(--ytl-cyan);
   box-shadow: 0 0 0 4px rgba(0, 180, 240, 0.15);
+}
+
+.field.has-error .input-wrap input {
+  border-color: var(--error);
+}
+
+.field.has-error .input-wrap input:focus {
+  box-shadow: 0 0 0 4px rgba(196, 71, 58, 0.14);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--error);
 }
 
 .unit {
@@ -196,6 +214,16 @@ h1 {
   color: var(--ytl-green);
   font-variant-numeric: tabular-nums;
   word-break: break-word;
+}
+
+.result-total.is-empty {
+  color: var(--ytl-grey);
+}
+
+.result-hint {
+  margin: -12px 0 20px;
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
 .result-unit {
