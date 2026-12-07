@@ -1,0 +1,19 @@
+# Installed libraries (re-created by "npm install")
+node_modules
+
+# Build output (re-created by "npm run build")
+dist
+
+# Logs and editor/OS files
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Environment files may contain secrets
+.env
+.env.*
+
+# Vercel local settings
+.vercel
